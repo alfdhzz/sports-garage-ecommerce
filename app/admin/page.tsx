@@ -821,7 +821,7 @@ export default function AdminDashboard() {
                           return `Rp ${value}`;
                         }} />
                         <Tooltip 
-                          formatter={(value: number) => formatRupiah(value)}
+                          formatter={(value: any) => formatRupiah(Number(value) || 0)}
                           contentStyle={{ backgroundColor: '#111', borderColor: '#333', color: '#fff', borderRadius: '8px' }}
                           itemStyle={{ color: '#D4AF37' }}
                           cursor={{ fill: '#ffffff10' }}
@@ -878,3 +878,4 @@ function FormField({
     </label>
   );
 }
+
