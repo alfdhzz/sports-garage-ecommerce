@@ -256,7 +256,7 @@ export default function Home() {
   }, [cars, activeFilter, searchQuery, favorites]);
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen overflow-x-hidden">
       {toastMessage && (
         <div className="fixed right-4 top-4 z-[70] flex max-w-sm items-start gap-3 rounded border border-green-500/40 bg-green-950/90 px-4 py-3 text-sm text-green-100 shadow-soft">
           <CheckCircle size={18} className="mt-0.5 shrink-0 text-green-300" />
@@ -271,7 +271,7 @@ export default function Home() {
             <div className="flex h-20 w-20 items-center justify-center mx-auto mb-4 welcome-icon">
               <img src="/logo.png" alt="Sports Garage" className="w-full h-full object-contain" />
             </div>
-            <h1 className="text-6xl sm:text-7xl font-serif text-lux-gold mb-4 tracking-widest welcome-title">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif text-lux-gold mb-4 tracking-widest welcome-title">
               Sports Garage
             </h1>
             <p className="text-white/70 text-sm tracking-widest uppercase welcome-subtitle">
@@ -357,9 +357,9 @@ export default function Home() {
 
       {/* Navbar */}
       <header className="absolute top-0 w-full z-40 bg-transparent">
-        <nav className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-8">
-          <a className="flex items-center gap-3 text-white" href="#">
-            <div className="flex h-10 w-10 items-center justify-center">
+        <nav className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <a className="flex items-center gap-2 sm:gap-3 text-white shrink-0" href="#">
+            <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center">
               <img src="/logo.png" alt="SG Logo" className="w-full h-full object-contain" />
             </div>
             <div className="flex flex-col">
@@ -372,7 +372,7 @@ export default function Home() {
             </div>
           </a>
 
-          <div className="hidden md:flex items-center gap-10 text-xs font-semibold tracking-widest text-white/80 uppercase">
+          <div className="hidden lg:flex items-center gap-10 text-xs font-semibold tracking-widest text-white/80 uppercase">
             <a className="transition hover:text-lux-gold" href="#">
               Home
             </a>
@@ -395,17 +395,17 @@ export default function Home() {
             )}
           </div>
 
-          <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center gap-2 lg:gap-4">
             <button
               onClick={() => setIsDarkMode(!isDarkMode)}
-              className="p-1 md:p-2 text-white hover:text-lux-gold transition"
+              className="p-1 lg:p-2 text-white hover:text-lux-gold transition"
               aria-label="Toggle Theme"
             >
               {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
             </button>
             <a
               href="/cart"
-              className="relative p-1 md:p-2 text-white hover:text-lux-gold transition"
+              className="relative p-1 lg:p-2 text-white hover:text-lux-gold transition"
               aria-label="Shopping Cart"
             >
               <ShoppingCart size={20} />
@@ -418,8 +418,8 @@ export default function Home() {
             {!authLoading && (
               <>
                 {user ? (
-                  <div className="flex items-center gap-1 md:gap-3">
-                    <div className="hidden md:flex flex-col items-end">
+                  <div className="flex items-center gap-1 lg:gap-3">
+                    <div className="hidden lg:flex flex-col items-end">
                       <span className="text-xs text-white/80">
                         {user.email}
                       </span>
@@ -429,22 +429,22 @@ export default function Home() {
                     </div>
                     <button
                       onClick={() => setIsTopUpModalOpen(true)}
-                      className="flex items-center gap-1 px-1.5 py-1.5 md:px-3 border border-lux-gold/50 text-lux-gold hover:bg-lux-gold hover:text-lux-black text-[10px] font-bold tracking-widest uppercase transition"
+                      className="flex items-center gap-1 px-1.5 py-1.5 lg:px-3 border border-lux-gold/50 text-lux-gold hover:bg-lux-gold hover:text-lux-black text-[10px] font-bold tracking-widest uppercase transition"
                       aria-label="Top Up Saldo"
                     >
-                      <Wallet size={14} className="md:w-3 md:h-3 shrink-0" />
-                      <span className="hidden md:inline">Top Up</span>
-                      <span className="md:hidden whitespace-nowrap">
+                      <Wallet size={14} className="lg:w-3 lg:h-3 shrink-0" />
+                      <span className="hidden lg:inline">Top Up</span>
+                      <span className="lg:hidden whitespace-nowrap">
                         {formatCompactPrice(user.balance || 0)}
                       </span>
                     </button>
                     <button
                       onClick={handleLogout}
-                      className="flex items-center gap-1 px-1.5 py-2 md:px-4 text-white/80 hover:text-lux-gold text-[10px] md:text-xs font-semibold tracking-widest uppercase transition"
+                      className="flex items-center gap-1 px-1.5 py-2 lg:px-4 text-white/80 hover:text-lux-gold text-[10px] lg:text-xs font-semibold tracking-widest uppercase transition"
                       aria-label="Logout"
                     >
-                      <LogOut size={18} className="md:w-4 md:h-4" />
-                      <span className="hidden md:inline">Logout</span>
+                      <LogOut size={18} className="lg:w-4 lg:h-4" />
+                      <span className="hidden lg:inline">Logout</span>
                     </button>
                   </div>
                 ) : (
@@ -468,7 +468,7 @@ export default function Home() {
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Menu"
-              className="md:hidden text-white hover:text-lux-gold transition"
+              className="lg:hidden text-white hover:text-lux-gold transition"
             >
               <Menu size={28} />
             </button>
@@ -478,7 +478,7 @@ export default function Home() {
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
+        <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
           <div className="relative w-3/4 max-w-sm bg-lux-black h-full shadow-2xl p-6 border-r border-lux-gold/20 flex flex-col z-50">
             <button onClick={() => setIsMobileMenuOpen(false)} className="absolute top-8 right-6 text-white hover:text-lux-gold transition">
@@ -520,10 +520,10 @@ export default function Home() {
 
         <div className="relative z-20 mx-auto w-full max-w-7xl px-6 lg:px-8">
           <div className="max-w-2xl text-white">
-            <p className="text-lux-gold text-xs font-bold tracking-[0.25em] uppercase mb-4">
+            <p className="text-lux-gold text-[10px] sm:text-xs font-bold tracking-wider sm:tracking-[0.25em] uppercase mb-4 break-words">
               Drive The Extraordinary
             </p>
-            <h1 className="text-5xl sm:text-7xl font-serif font-medium leading-[1.1] mb-6">
+            <h1 className="text-3xl sm:text-5xl lg:text-7xl font-serif font-medium leading-[1.1] mb-6 break-words">
               Luxury <br />
               Redefined.
             </h1>
@@ -709,13 +709,13 @@ export default function Home() {
                   </div>
 
                   <div className="p-6">
-                    <div className="flex justify-between items-start mb-4">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4 gap-1 sm:gap-2">
                       <div>
                         <p className="text-lg font-serif font-medium">
                           {car.brand} {car.name}
                         </p>
                       </div>
-                      <p className="text-lux-gold font-serif text-lg">
+                      <p className="text-lux-gold font-serif text-lg sm:text-right shrink-0">
                         {formatPrice(car.price)}
                       </p>
                     </div>
@@ -793,7 +793,7 @@ export default function Home() {
             <p className="text-lux-gold text-xs font-bold tracking-[0.25em] uppercase mb-4">
               Our Legacy
             </p>
-            <h2 className="text-4xl sm:text-5xl font-serif leading-[1.2] mb-6 max-w-3xl mx-auto">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif leading-[1.2] mb-6 max-w-3xl mx-auto break-words">
               Driven by Passion,
               <br />
               Defined by Excellence.

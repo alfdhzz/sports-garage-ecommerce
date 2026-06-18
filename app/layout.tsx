@@ -15,14 +15,23 @@ export const metadata: Metadata = {
   description: "Luxury sports car e-commerce experience",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${inter.variable} ${playfair.variable} dark`}>
-      <body className="font-sans bg-white dark:bg-lux-black text-lux-black dark:text-white transition-colors duration-500">
+    <html lang="id" className={`${inter.variable} ${playfair.variable} dark overflow-x-hidden`}>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+      </head>
+      <body className="font-sans bg-white dark:bg-lux-black text-lux-black dark:text-white transition-colors duration-500 overflow-x-hidden">
         <AuthProvider>
           <CartProvider>{children}</CartProvider>
         </AuthProvider>
